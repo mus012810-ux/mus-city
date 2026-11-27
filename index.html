@@ -579,52 +579,71 @@ function cy(rt,rb,h,c,x,y,z,p,seg){const m=new THREE.Mesh(new THREE.CylinderGeom
 function ic(r,c,x,y,z,p,sx,sy,sz){const m=new THREE.Mesh(new THREE.IcosahedronGeometry(r,0),ST(c));m.position.set(x,y,z);m.scale.set(sx||1,sy||1,sz||1);p.add(m);return m}
 function bb(w,h,d,c,x,y,z,p){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),ST(c));m.position.set(x,y,z);p.add(m);return m}
 function makeChar(L,lite){
-  const root=new THREE.Group(),g=new THREE.Group();g.scale.setScalar(1.1);root.add(g);
-  const f=L.g=='f',hj=f&&!!L.hj,pants=hj||!!L.pt,lg=L.hl===undefined?f:!!L.hl,lsl=hj;
-  const sk=hx(L.sk||'#f1d3a8'),cs=hx(L.c),bt=hx(L.b||'#2f3b5a'),hr=hx(L.hair),shoe=0x7a4520;
-  /* badan */
-  const t=cy(.2,.17,.62,cs,0,1.38,0,g);t.scale.set(f?1.1:1.28,1,.62);
-  const pv=cy(.17,.17,.2,bt,0,1.04,0,g);pv.scale.set(f?1.2:1.15,1,.7);
-  const shc=(f&&!hj)?sk:cs;if(!lite){ic(.09,shc,-.28,1.64,0,g);ic(.09,shc,.28,1.64,0,g)}
-  if(!lite)cy(.06,.07,.14,sk,0,1.78,0,g);
-  /* kepala */
-  const hd=new THREE.Group();hd.position.set(0,1.95,0);g.add(hd);
-  ic(.22,sk,0,0,0,hd,.9,1.15,1);
-  const ns=lite?new THREE.Object3D():new THREE.Mesh(new THREE.ConeGeometry(.035,.09,3),ST(sk));ns.rotation.x=Math.PI/2;ns.position.set(0,-.03,.235);hd.add(ns);
-  if(!lite)for(const s of[-1,1])bb(.04,.03,.03,0x222222,s*.075,.02,.21,hd);
-  if(!lite)bb(.07,.012,.02,0x8a4a3a,0,-.1,.205,hd);
-  if(hj){ic(.29,cs,0,.03,-.09,hd,1.02,1.1,.98);const d=cy(.24,.3,.42,cs,0,-.3,-.08,hd);d.scale.z=.85}
-  else{
-    ic(.245,hr,0,.06,-.07,hd,.95,.85,1);ic(.14,hr,0,.2,.06,hd,1.1,.55,.9);
-    if(lg){const b=cy(.2,.17,.5,hr,0,-.2,-.14,hd);b.scale.z=.55}
+  const root=new THREE.Group(),g=new THREE.Group();g.scale.setScalar(1.06);root.add(g);
+  const f=L.g=='f',hj=f&&!!L.hj,pants=hj||L.pt===1,cargo=L.pt===2,tk=!!L.tk&&!hj,lg=L.hl===undefined?f:!!L.hl,lsl=hj;
+  const sk=hx(L.sk||'#f1d3a8'),cs=hx(L.c),bt=hx(L.b||'#2f3b5a'),hr=hx(L.hair),shoe=L.sh?hx(L.sh):0x7a4520;
+  /* badan: proporsi manusia realistis (~7.5 tinggi kepala) */
+  const sw=f?1.12:1.38,ww=f?.92:1.06,hw=f?1.24:1.08;
+  const ch=cy(.15,.12,.28,cs,0,1.31,0,g,7);ch.scale.set(sw,1,.64);
+  const ws=cy(.12,.125,.18,cs,0,1.09,0,g,7);ws.scale.set(ww,1,.62);
+  const pv=cy(.13,.125,.16,bt,0,.95,0,g,7);pv.scale.set(hw,1,.66);
+  if(!lite){
+    const nk=cy(.044,.052,.11,sk,0,1.49,0,g,6);nk.scale.set(1,1,.95);
+    ic(.068,tk?sk:cs,f?-.165:-.205,1.40,0,g,1.1,.75,.85);
+    ic(.068,tk?sk:cs,f?.165:.205,1.40,0,g,1.1,.75,.85);
+    if(tk){const cl=cy(.085,.07,.05,sk,0,1.43,.02,g,6);cl.scale.set(1.2,1,.65)}
   }
-  if(L.hat&&!hj){cy(.24,.25,.1,0x2c3e50,0,.2,0,hd,8);bb(.3,.03,.18,0x2c3e50,0,.15,.25,hd)}
-  if(L.bag){bb(.3,.4,.16,0x8b5a2b,0,1.4,-.2,g);for(const s of[-1,1])bb(.04,.55,.3,0x6b3f1b,s*.13,1.4,-.02,g)}
-  /* tangan */
+  /* kepala & wajah low-poly */
+  const hd=new THREE.Group();hd.position.set(0,1.62,0);g.add(hd);
+  const skG=new THREE.IcosahedronGeometry(.125,1);
+  {const p=skG.attributes.position;for(let i=0;i<p.count;i++){const y=p.getY(i),z=p.getZ(i);p.setY(i,y*1.22);if(y<-.02){p.setX(i,p.getX(i)*.76);if(z>0)p.setZ(i,z*.92)}}skG.computeVertexNormals()}
+  const hdm=new THREE.Mesh(skG,ST(sk));hd.add(hdm);
+  if(!lite){
+    const ns=new THREE.Mesh(new THREE.ConeGeometry(.018,.045,3),ST(sk));ns.rotation.x=Math.PI/2;ns.position.set(0,-.01,.128);hd.add(ns);
+    for(const s of[-1,1]){bb(.024,.016,.018,0x222222,s*.042,.018,.112,hd);bb(.018,.04,.025,sk,s*.115,-.005,-.01,hd)}
+    bb(.042,.008,.014,0x8a4a3a,0,-.065,.108,hd);
+  }
+  if(hj){
+    ic(.152,cs,0,.02,-.02,hd,.96,1.15,1.02);
+    const d=cy(.13,.16,.24,cs,0,-.15,-.03,hd,7);d.scale.set(.95,1,.88);
+  }else{
+    ic(.132,hr,0,.048,-.02,hd,.96,.82,1.02);
+    ic(.095,hr,0,.115,.02,hd,1.06,.48,.92);
+    if(lg){const b=cy(.115,.105,.28,hr,0,-.11,-.075,hd,7);b.scale.set(1.05,1,.58)}
+  }
+  if(L.hat&&!hj){cy(.135,.14,.06,0x2c3e50,0,.12,0,hd,8);bb(.17,.018,.11,0x2c3e50,0,.095,.14,hd)}
+  if(L.bag){bb(.22,.28,.11,0x8b5a2b,0,1.22,-.13,g);for(const s of[-1,1])bb(.03,.34,.18,0x6b3f1b,s*.095,1.24,-.01,g)}
+  /* tangan proporsional */
   const arm=s=>{
-    const sh=new THREE.Group();sh.position.set(s*.3,1.64,0);g.add(sh);
-    cy(.06,.05,.3,lsl?cs:sk,0,-.15,0,sh);
-    if(!f&&!lsl)cy(.078,.085,.17,cs,0,-.085,0,sh);
-    const el=new THREE.Group();el.position.y=-.3;sh.add(el);
-    cy(.05,.04,.28,lsl?cs:sk,0,-.14,0,el);if(!lite)ic(.05,sk,0,-.3,0,el);
+    const sh=new THREE.Group();sh.position.set(s*(f?.185:.235),1.41,0);sh.rotation.z=s*.09;g.add(sh);
+    const slv=!tk&&!lsl;
+    cy(.048,.038,.27,lsl?cs:sk,0,-.135,0,sh,6);
+    if(slv)cy(.056,.06,.13,cs,0,-.065,0,sh,6);
+    const el=new THREE.Group();el.position.y=-.27;sh.add(el);
+    cy(.038,.028,.25,lsl?cs:sk,0,-.125,0,el,6);
+    if(!lite)bb(.034,.072,.048,sk,0,-.27,.008,el);
     return[sh,el];
   };
-  /* kaki */
+  /* kaki proporsional */
   const leg=s=>{
-    const th=new THREE.Group();th.position.set(s*.1,.98,0);g.add(th);
-    cy(.085,.065,.46,pants?bt:sk,0,-.23,0,th);
-    if(!pants)cy(.105,.115,.32,bt,0,-.16,0,th);
-    const kn=new THREE.Group();kn.position.y=-.46;th.add(kn);
-    cy(.065,.05,.44,pants?bt:sk,0,-.22,0,kn);
-    bb(.11,.09,.25,shoe,0,-.47,.05,kn);
+    const th=new THREE.Group();th.position.set(s*(f?.086:.094),.89,0);g.add(th);
+    cy(.074,.054,.43,pants?bt:sk,0,-.215,0,th,7);
+    if(!pants){
+      cy(.084,.088,f?.19:.27,bt,0,f?-.095:-.135,0,th,7);
+      if(cargo)bb(.03,.1,.085,bt,s*.082,-.19,0,th);
+    }
+    const kn=new THREE.Group();kn.position.y=-.43;th.add(kn);
+    cy(.052,.034,.41,pants?bt:sk,0,-.205,0,kn,7);
+    if(!lite)cy(.037,.036,.04,0xeeeeee,0,-.39,0,kn,6);
+    bb(.075,.06,.19,shoe,0,-.43,.042,kn);
     return[th,kn];
   };
   const[aL,eL]=arm(-1),[aR,eR]=arm(1),[lL,kL]=leg(-1),[lR,kR]=leg(1);
   root.userData.anim=s=>{
-    aL.rotation.x=s*.9;aR.rotation.x=-s*.9;
-    eL.rotation.x=-.3-Math.abs(s)*.4;eR.rotation.x=-.3-Math.abs(s)*.4;
+    aL.rotation.x=s*.85;aR.rotation.x=-s*.85;
+    eL.rotation.x=-.22-Math.abs(s)*.45;eR.rotation.x=-.22-Math.abs(s)*.45;
     lL.rotation.x=-s;lR.rotation.x=s;
-    kL.rotation.x=Math.max(0,-s)*1.1;kR.rotation.x=Math.max(0,s)*1.1;
+    kL.rotation.x=Math.max(0,-s)*1.05;kR.rotation.x=Math.max(0,s)*1.05;
   };
   root.userData.swim=ph=>{aL.rotation.x=-2.8+Math.sin(ph)*1.3;aR.rotation.x=-2.8-Math.sin(ph)*1.3;eL.rotation.x=eR.rotation.x=-.2;lL.rotation.x=Math.sin(ph*2)*.5;lR.rotation.x=-Math.sin(ph*2)*.5;kL.rotation.x=kR.rotation.x=.1};
   root.userData.pose=on=>{g.rotation.x=on?1.25:0;g.position.z=on?-1:0};
@@ -690,7 +709,7 @@ $('go').onclick=()=>{
   save();sh('s1',0);S.created?startPlay():startCreate();
 };
 const OUT=['#e8523f','#2f7bf5','#f2b84b','#3fae6a','#9b59d0','#2b2b2b'],HAIR=['#3a2a1a','#111111','#8b5a2b','#d9b44a','#b5442c'],SKIN=['#f1d3a8','#dcae80','#b07a50','#6f4a32'],BOT=['#4a6a3a','#2f3b5a','#8a6a3a','#222222','#6aa8d8','#e8e8e8'];
-function startCreate(){mode='create';pos.set(0,0,20);rebuild();sh('s2',1);ui()}
+function startCreate(){mode='create';if(pos.lengthSq()<1)pos.set(0,0,20);rebuild();sh('s2',1);ui()}
 function ui(){
   const L=S.look,sw=(a,arr,cur)=>arr.map(x=>`<button class="sw ${cur==x?'on':''}" style="background:${x}" data-a="${a}" data-v="${x}"></button>`).join('');
   $('cc').innerHTML=`<h2>Buat karakter</h2>
@@ -700,17 +719,18 @@ function ui(){
   <div>Baju</div><div class="row">${sw('c',OUT,L.c)}</div>
   <div>Celana</div><div class="row">${sw('p',BOT,L.b||BOT[1])}</div>
   <div>Rambut</div><div class="row">${sw('h',HAIR,L.hair)}</div>
-  <div class="row"><button class="${L.pt||L.hj?'':'alt'}" data-a="pt">Celana panjang</button><button class="${(L.hl===undefined?L.g=='f':L.hl)?'':'alt'}" data-a="hl">Rambut panjang</button></div>
+  <div class="row">${!L.hj?`<button class="${L.tk?'':'alt'}" data-a="tk">Tanktop</button>`:''}<button class="${L.pt===1||L.hj?'':'alt'}" data-a="pt">${L.pt===2?'Celana kargo':L.pt===1||L.hj?'Celana panjang':'Celana pendek'}</button><button class="${(L.hl===undefined?L.g=='f':L.hl)?'':'alt'}" data-a="hl">Rambut panjang</button></div>
   <div class="row"><button class="${L.bag?'':'alt'}" data-a="bag">Tas</button><button class="${L.hat?'':'alt'}" data-a="hat">Topi</button></div>
   <button data-a="ok">Mulai petualangan</button>`;
 }
 $('cc').onclick=e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v,L=S.look;
   if(a=='gm'){L.g='m';L.hj=0;delete L.hl}else if(a=='gf'){L.g='f';delete L.hl}else if(a=='hj')L.hj=L.hj?0:1;
-  else if(a=='c')L.c=v;else if(a=='h')L.hair=v;else if(a=='s')L.sk=v;else if(a=='p')L.b=v;else if(a=='pt')L.pt=L.pt?0:1;else if(a=='hl')L.hl=(L.hl===undefined?(L.g=='f'?1:0):L.hl)?0:1;else if(a=='bag')L.bag^=1;else if(a=='hat')L.hat^=1;
+  else if(a=='c')L.c=v;else if(a=='h')L.hair=v;else if(a=='s')L.sk=v;else if(a=='p')L.b=v;else if(a=='tk')L.tk=L.tk?0:1;else if(a=='pt')L.pt=((L.pt||0)+1)%3;else if(a=='hl')L.hl=(L.hl===undefined?(L.g=='f'?1:0):L.hl)?0:1;else if(a=='bag')L.bag^=1;else if(a=='hat')L.hat^=1;
   else if(a=='ok'){S.created=true;save();sh('s2',0);startPlay();return}
   rebuild();ui();
 };
+$('hn').style.cursor='pointer';$('hn').title='Klik untuk ubah karakter';$('hn').onclick=()=>{if(mode=='play'&&!DRV){['hud','mini','zm','joy'].forEach(i=>sh(i,0));startCreate()}};
 function startPlay(){
   mode='play';pos.set(0,0,20);yaw=0;rebuild();
   ['hud','mini','tip','zm'].forEach(i=>sh(i,1));
@@ -829,7 +849,7 @@ function loop(t){
   requestAnimationFrame(loop);
   const dt=Math.min(.05,(t-t0)/1000||0);t0=t;
   if(!P||mode=='login'){cam.position.set(Math.sin(t/14000)*300,170,Math.cos(t/14000)*300);cam.lookAt(0,0,-20)}
-  else if(mode=='create'){P.rotation.y+=dt*.9;cam.position.set(pos.x,pos.y+1.9,pos.z+5.5);cam.lookAt(pos.x,pos.y+.4,pos.z)}
+  else if(mode=='create'){P.rotation.y+=dt*.9;cam.position.set(pos.x,pos.y+1.25,pos.z+3.6);cam.lookAt(pos.x,pos.y+.85,pos.z)}
   else{
     let ix=(K.d||K.arrowright?1:0)-(K.a||K.arrowleft?1:0)+jx,iy=(K.w||K.arrowup?1:0)-(K.s||K.arrowdown?1:0)-jy;
     let m=Math.hypot(ix,iy);if(m>1){ix/=m;iy/=m;m=1}
