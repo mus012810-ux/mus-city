@@ -220,26 +220,27 @@ for(const a of ROADS)for(const b of ROADS){
 mk(BOXG,IP);mk(BOXG,LP);mk(BOXG,LH);
 /* kendaraan (low-poly dengan kabin miring, lampu, gril, bemper, dan roda bulat) */
 const WH=(x,z,r)=>[
-  [x,(r||1.08)/2,z,r||1.08,r||1.08,.48,-3,0,2],
-  [x,(r||1.08)/2,z+(z>0?.06:-.06),(r||1.08)*.55,(r||1.08)*.55,.42,0x9aa2b0,0,2]
+  [x,(r||1.15)/2,z,r||1.15,r||1.15,.56,-3,0,2],
+  [x,(r||1.15)/2,z+(z>0?.08:-.08),(r||1.15)*.54,(r||1.15)*.54,.46,0x8e96a4,0,2]
 ];
 const FACE=(fx,by,w)=>[
-  [fx+.02,by-.36,0,.24,.32,w+.12,0x454a54],
-  [-fx-.02,by-.36,0,.24,.32,w+.12,0x454a54],
-  [fx+.01,by+.08,0,.1,.42,1.1,0x262930],
-  [fx+.03,by+.08,0,.08,.28,.96,0xd4a638],
-  [fx+.01,by+.1,.86,.1,.36,.52,0xf6f0c4],
-  [fx+.01,by+.1,-.86,.1,.36,.52,0xf6f0c4],
-  [-fx-.01,by+.08,.86,.1,.3,.5,0xe63939],
-  [-fx-.01,by+.08,-.86,.1,.3,.5,0xe63939]
+  [fx+.08,by-.34,0,.32,.34,w+.16,0x454a54],
+  [-fx-.08,by-.34,0,.32,.34,w+.16,0x454a54],
+  [fx+.04,by+.1,0,.18,.44,1.16,0x22252b],
+  [fx+.07,by+.18,0,.16,.08,1.0,0xd4a638],
+  [fx+.07,by+.04,0,.16,.08,1.0,0xd4a638],
+  [fx+.05,by+.1,.88,.18,.38,.54,0xf6f0c4],
+  [fx+.05,by+.1,-.88,.18,.38,.54,0xf6f0c4],
+  [-fx-.05,by+.1,.88,.18,.34,.52,0xe63939],
+  [-fx-.05,by+.1,-.88,.18,.34,.52,0xe63939]
 ];
 const SD=[
-  [0,.82,0,6.0,.92,2.52,-1],
-  ...FACE(3.0,.82,2.52),
-  [-.35,1.72,0,3.2,.96,2.24,-1,0,1],
-  [-.35,1.7,0,3.26,.74,2.28,-2,0,1],
-  [-.35,1.7,0,.22,.82,2.1,-1],
-  ...WH(1.9,1.3,1.08),...WH(1.9,-1.3,1.08),...WH(-1.9,1.3,1.08),...WH(-1.9,-1.3,1.08)
+  [0,.86,0,6.0,.96,2.52,-1],
+  ...FACE(3.0,.86,2.52),
+  [-.35,1.86,0,3.3,1.08,2.28,-1,0,1],
+  [-.35,1.84,0,3.38,.84,2.34,-2,0,1],
+  [-.35,1.84,0,.26,.92,2.14,-1],
+  ...WH(1.9,1.34,1.15),...WH(1.9,-1.34,1.15),...WH(-1.9,1.34,1.15),...WH(-1.9,-1.34,1.15)
 ];
 const KIND={
   sedan:SD,
@@ -464,7 +465,7 @@ for(let r=0;r<NR;r++)for(const ax of[0,1])for(const d of[1,-1])for(let s=0;s<NR-
 }
 for(const g of[['bus',0xe8523f,-13.2,0],['truck',0x2f7bf5,13.2,0],['pickup',0x2e8b57,-12,12.5],['sedan',0xe8523f,-7.5,12.5],['van',0x253252,-3,12.5],['moto',0x2f7bf5,2.5,12.5],['taxi',0xf5c542,7,12.5],['police',0x1f2229,11.5,12.5]])VEH.push({k:g[0],c:g[1],x:g[2],z:g[3],ry:-Math.PI/2});
 VEH.forEach((v,i)=>{v.id=i;v.L=KLEN[v.k];v.c2=pick([0xe8523f,0x2f7bf5,0x3fae6a,0xf2c94c,0x9b59d0,0xffffff]);v.y=v.y||0;v.al=0;v.sp=v.sp||0});
-const TAPERG=(()=>{const g=new THREE.BoxGeometry(1,1,1),p=g.attributes.position;for(let i=0;i<p.count;i++)if(p.getY(i)>0){p.setX(i,p.getX(i)*.72);p.setZ(i,p.getZ(i)*.84)}g.computeVertexNormals();return g})();
+const TAPERG=(()=>{const g=new THREE.BoxGeometry(1,1,1),p=g.attributes.position;for(let i=0;i<p.count;i++)if(p.getY(i)>0){p.setX(i,p.getX(i)*.66);p.setZ(i,p.getZ(i)*.82)}g.computeVertexNormals();return g})();
 const WHEELG=(()=>{const g=new THREE.CylinderGeometry(.5,.5,1,10);g.rotateX(Math.PI/2);return g})();
 const nv=[0,0,0];VEH.forEach(v=>{v.i0=[nv[0],nv[1],nv[2]];KIND[v.k].forEach(q=>nv[q[8]||0]++)});
 const VMS=[BOXG,TAPERG,WHEELG].map((g,i)=>{const m=new THREE.InstancedMesh(g,new THREE.MeshLambertMaterial(),nv[i]);m.frustumCulled=false;sc.add(m);return m});
@@ -473,7 +474,7 @@ function placeVeh(v){
   for(let n=0;n<ps.length;n++){const q=ps[n],sh=q[8]||0,lx=q[0]*ca-q[1]*sa,ly=q[0]*sa+q[1]*ca;
     D.position.set(v.x+lx*c+q[2]*s,y0+ly,v.z-lx*s+q[2]*c);D.rotation.set(0,v.ry,al);const hd=v.drv&&q[7];D.scale.set(hd?0:q[3],hd?0:q[4],hd?0:q[5]);D.updateMatrix();VMS[sh].setMatrixAt(ix[sh]++,D.matrix)}
 }
-{const cc=new THREE.Color();VEH.forEach(v=>{const ix=[v.i0[0],v.i0[1],v.i0[2]];KIND[v.k].forEach(q=>{const sh=q[8]||0;VMS[sh].setColorAt(ix[sh]++,cc.setHex(q[6]==-1?v.c:q[6]==-2?0x2ee6e6:q[6]==-3?0x1b1d22:q[6]==-4?v.c2:q[6]))});if(!v.mv)placeVeh(v)})}
+{const cc=new THREE.Color();VEH.forEach(v=>{const ix=[v.i0[0],v.i0[1],v.i0[2]];KIND[v.k].forEach(q=>{const sh=q[8]||0;VMS[sh].setColorAt(ix[sh]++,cc.setHex(q[6]==-1?v.c:q[6]==-2?0x18e8e8:q[6]==-3?0x1b1d22:q[6]==-4?v.c2:q[6]))});if(!v.mv)placeVeh(v)})}
 VEH.forEach(v=>{if(v.mv)renderV(v)});
 /* kapal */
 const boats=[];
